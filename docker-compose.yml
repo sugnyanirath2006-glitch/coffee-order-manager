@@ -1,0 +1,12 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: coffee-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - coffee-data:/data/db
+      - ./mongo:/scripts:ro
+
+volumes:
+  coffee-data:
