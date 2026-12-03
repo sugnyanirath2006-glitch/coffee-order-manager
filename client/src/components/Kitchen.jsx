@@ -20,7 +20,9 @@ export default function Kitchen() {
     fetch(`${API}/api/orders`, { headers: authHeaders() })
       .then(async (r) => {
         if (r.status === 401) return logout();
-        setOrders(await r.json());
+        const d = await r.json();
+        if (!Array.isArray(d)) throw new Error("bad response");
+        setOrders(d);
         setError("");
       })
       .catch(() => setError("Server unreachable."))

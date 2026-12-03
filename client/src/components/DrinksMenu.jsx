@@ -13,7 +13,11 @@ export default function DrinksMenu() {
   const loadDrinks = () =>
     fetch(`${API}/api/drinks`)
       .then((r) => r.json())
-      .then(setDrinks)
+      .then((d) => {
+        if (!Array.isArray(d)) throw new Error("bad response");
+        setDrinks(d);
+        setError("");
+      })
       .catch(() => setError("Could not load the menu. Is the server running?"))
       .finally(() => setLoading(false));
 
